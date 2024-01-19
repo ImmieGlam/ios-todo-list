@@ -9,8 +9,8 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var todos = [
-        Todo(title: "Build an app", category: "Work"),
-        Todo(title: "Record the lecture", category: "Work")
+        Todo(title: "Finish app", category: "School"),
+        Todo(title: "Grocery shopping", category: "Personal")
     ]
     @State private var textInput = ""
     @State private var selectedCategory = ""
@@ -30,6 +30,9 @@ struct ContentView: View {
             Picker("Filter by Cateogry", selection: $selectedCategory) {
                 Text("All").tag("All")
                 Text("Work").tag("Work")
+                Text("School").tag("School")
+                Text("Personal").tag("Personal")
+                Text("Other").tag("Other")
 
             }
             .pickerStyle(SegmentedPickerStyle())
@@ -59,6 +62,9 @@ struct ContentView: View {
                         Text("").tag("")
                         Text("All").tag("All")
                         Text("Work").tag("Work")
+                        Text("School").tag("School")
+                        Text("Personal").tag("Personal")
+                        Text("Other").tag("Other")
 
                     }
                     TextField("Enter new todo...", text: $textInput)
