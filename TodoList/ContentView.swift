@@ -8,21 +8,22 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var todos = [Todo(title: "Build an app"),
-        Todo(title: "Record the lecture")]
-    @State var textInput = ""
-    
+    @State private var todos = [
+        Todo(title: "Build an app", category: "Personal"),
+        Todo(title: "Record the lecture", category: "Work")
+    ]
+    @State private var textInput = ""
+    @State private var selectedCategory = "Personal"
+
     var body: some View {
         List {
             ForEach(todos) { todo in
                 HStack {
-                    Image(systemName: todo.isDone ?
-                          "checkmark.circle" : "circle")
-                    Text(todo.title)
+                    Image(systemName: todo.isDone ? "checkmark.circle" : "circle")
+                    Text("\(todo.title) - \(todo.category)")
                 }
                 .onTapGesture {
-                    if let index = todos.firstIndex(where: {
-                        $0.id == todo.id }) {
+                    if let index = todos.firstIndex(where: { $0.id == todo.id }) {
                         todos[index].isDone.toggle()
                     }
                 }
@@ -32,11 +33,21 @@ struct ContentView: View {
                     todos.remove(at: index)
                 }
             })
-            TextField("Enter new todo...", text: $textInput)
-                .onSubmit {
-                    todos.append(Todo(title: textInput))
-                    textInput = ""
+            HStack {
+                Picker("Select category", selection: $selectedCategory) {
+                    Text("Personal").tag("Personal")
+                    Text("Work").tag("Work")
+                    Text("School").tag("School")
+                    Text("Other").tag("Other")
                 }
+                .pickerStyle(MenuPickerStyle())
+                TextField("Enter new todo...", text: $textInput)
+                    .onSubmit {
+                        todos.append(Todo(title: textInput, category: selectedCategory))
+                        textInput = ""
+                    }
+                
+            }
         }
     }
 }
