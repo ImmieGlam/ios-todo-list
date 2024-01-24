@@ -53,7 +53,8 @@ struct ContentView: View {
                 }
                 .onDelete(perform: { indexSet in
                     indexSet.forEach { index in
-                        todos.remove(at: index)
+                        let todo = filteredTodos [index]
+                        todos.remove(at: todos.firstIndex(where: {$0.id == todo.id}) ?? 0)
                     }
                 })
                 
